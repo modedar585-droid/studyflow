@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyFlow | AI Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">Study<span>Flow</span></div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="active"><span class="icon">🏠</span> الرئيسية</li>
+                    <li><span class="icon">📁</span> ملفاتي</li>
+                    <li><span class="icon">⚙️</span> الإعدادات</li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header">
+                <div class="welcome-text">
+                    <h1>أهلاً بعودتك، يا بطل 👋</h1>
+                    <p>ارفع ملخصاتك وكتبك واطلب من الذكاء الاصطناعي تحليلها بسهولة</p>
+                </div>
+                <div class="user-profile">MM</div>
+            </header>
+
+            <section class="upload-section">
+                <div class="drop-zone" id="dropZone">
+                    <div class="upload-icon">📄</div>
+                    <p class="drop-title">اسحب ملف الـ PDF الخاص بك هنا</p>
+                    <p class="drop-sub">أو انقر للبحث في جهازك</p>
+                    <input type="file" id="fileInput" accept="application/pdf" hidden>
+                    <button type="button" class="btn-primary" onclick="document.getElementById('fileInput').click()">اختر ملف</button>
+                    <div id="fileInfo" class="file-info hidden"></div>
+                </div>
+            </section>
+
+            <section class="ai-interaction">
+                <div id="chatWindow" class="chat-window">
+                    <div class="message ai-message">
+                        <div class="avatar">🤖</div>
+                        <div class="bubble">أنا مستعد لتحليل ملفاتك، ارفع الملف واطرح أسئلتك لنبدأ!</div>
+                    </div>
+                </div>
+                
+                <form id="chatForm" class="input-area">
+                    <input type="text" id="userQuery" placeholder="اسألني أي سؤال عن محتوى الملف..." autocomplete="off">
+                    <button type="submit" id="sendBtn" class="btn-send">
+                        <span>إرسال</span>
+                    </button>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
